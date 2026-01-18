@@ -1,0 +1,48 @@
+<div class="main-content">
+    <div class="table-container">
+        <h2>Assign Role to User</h2>
+
+        <form [formGroup]="assignForm" (ngSubmit)="onRoleAssignSubmit()">
+            <div class="form-group">
+                <label for="email">User Email</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    formControlName="email" 
+                    class="form-control"
+                    placeholder="Enter user email">
+                <div class="error-message" *ngIf="assignForm.get('email')?.invalid && assignForm.get('email')?.touched">
+                    Valid email is required
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="roleName">Role</label>
+                <select 
+                    id="roleName" 
+                    formControlName="roleName" 
+                    class="form-control">
+                    <option value="">Select a role</option>
+                    <option *ngFor="let role of availableRoles" [value]="role.roleName">
+                        {{ role.roleName }}
+                    </option>
+                </select>
+                <div class="error-message" *ngIf="assignForm.get('roleName')?.invalid && assignForm.get('roleName')?.touched">
+                    Please select a role
+                </div>
+            </div>
+
+            <div class="success-message" *ngIf="successMessage">
+                {{ successMessage }}
+            </div>
+
+            <div class="error-message" *ngIf="errorMessage">
+                {{ errorMessage }}
+            </div>
+
+            <button type="submit" [disabled]="assignForm.invalid || loading" class="btn btn-primary">
+                {{ loading ? 'Assigning...' : 'Assign Role' }}
+            </button>
+        </form>
+    </div>
+</div>

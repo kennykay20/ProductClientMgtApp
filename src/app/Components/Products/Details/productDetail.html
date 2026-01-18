@@ -1,0 +1,46 @@
+<div class="main-content">
+    <div class="product-detail">
+        <div *ngIf="loading" class="loading">Loading product...</div>
+    
+        <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+        
+        <div *ngIf="product && !loading">
+            <h2>Product Details</h2>
+      
+            <div class="product-info">
+                <label>ID:</label>
+                <p>{{ product.id }}</p>
+            </div>
+            
+            <div class="product-info">
+                <label>Name:</label>
+                <p>{{ product.name }}</p>
+            </div>
+            
+            <div class="product-info">
+                <label>Price:</label>
+                <p>${{ product.price }}</p>
+            </div>
+      
+            <div class="product-info">
+                <label>Description:</label>
+                <p>{{ product.description || 'No description available' }}</p>
+            </div>
+
+            <div class="product-info" *ngIf="product.dateCreated">
+                <label>Created At:</label>
+                <p>{{ product.dateCreated | date:'medium' }}</p>
+            </div>
+            
+            <div class="product-info" *ngIf="product.updatedAt">
+                <label>Updated At:</label>
+                <p>{{ product.updatedAt | date:'medium' }}</p>
+            </div>
+      
+            <div class="button-group">
+                <button class="btn btn-secondary" (click)="goBack()">Back to List</button>
+                <button class="btn btn-primary" (click)="editProduct()">Edit Product</button>
+            </div>
+        </div>
+    </div>
+</div>

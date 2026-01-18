@@ -1,0 +1,28 @@
+<div class="main-content">
+    <div class="table-container">
+        <h2>All Roles</h2>
+
+        <div *ngIf="loading" class="loading">Loading roles...</div>
+    
+        <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+        
+        <div *ngIf="!loading && roles.length === 0" class="empty-state">
+            No roles found.
+        </div>
+
+        <table *ngIf="!loading && roles.length > 0">
+            <thead>
+                <tr>
+                <th>Role Name</th>
+                <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let role of roles">
+                <td>{{ role.roleName ? role.roleName : 'No name' }}</td>
+                <td>{{ role.description ? role.description : 'No description' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

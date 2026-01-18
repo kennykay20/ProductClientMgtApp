@@ -1,0 +1,60 @@
+<div class="main-content">
+    <div class="table-container">
+        <h2>Create New Product</h2>
+        
+        <form [formGroup]="productForm" (ngSubmit)="onCreateProduct()">
+            <div class="form-group">
+                <label for="name">Product Name *</label>
+                <input 
+                    type="text" 
+                    id="name" 
+                    formControlName="name" 
+                    class="form-control"
+                    placeholder="Enter product name (3-100 characters)">
+                <div class="error-message" *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+                    Product name is required (3-100 characters)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price *</label>
+                <input 
+                    type="number" 
+                    id="price" 
+                    formControlName="price" 
+                    class="form-control"
+                    step="0.01"
+                    placeholder="Enter price (0.01 - 1,000,000)">
+                <div class="error-message" *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+                    Price is required (0.01 - 1,000,000)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea 
+                    id="description" 
+                    formControlName="description" 
+                    class="form-control"
+                    rows="4"
+                    placeholder="Enter product description (max 500 characters)">
+                </textarea>
+                <div class="error-message" *ngIf="productForm.get('description')?.invalid && productForm.get('description')?.touched">
+                    Description cannot exceed 500 characters
+                </div>
+            </div>
+
+            <div class="success-message" *ngIf="successMessage">
+                {{ successMessage }}
+            </div>
+
+            <div class="error-message" *ngIf="errorMessage">
+                {{ errorMessage }}
+            </div>
+
+            <button type="submit" [disabled]="productForm.invalid || loading" class="btn btn-primary">
+                {{ loading ? 'Creating...' : 'Create Product' }}
+            </button>
+        </form>
+    </div>
+</div>

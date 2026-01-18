@@ -1,0 +1,46 @@
+<div class="main-content">
+    <div class="table-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>All Products</h2>
+            <button class="btn btn-primary" routerLink="/products/create">Create New Product</button>
+        </div>
+        
+        <div *ngIf="loading" class="loading">Loading products...</div>
+        
+        <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+        
+        <div *ngIf="!loading && products.length === 0" class="empty-state">
+            No products found. Create your first product!
+        </div>
+
+        <table *ngIf="!loading && products.length > 0">
+            <thead>
+                <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (product of products; track product.id) {
+                    <tr>
+                        <td>{{ product.id }}</td>
+                        <td>{{ product.name }}</td>
+                        <td>${{ product.price }}</td>
+                        <td>{{ product.description || 'N/A' }}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-primary" (click)="viewProduct(product.id!)">View</button>
+                                <button class="btn btn-secondary" (click)="editProduct(product.id!)">Edit</button>
+                                <button class="btn btn-danger" (click)="deleteProduct(product.id!)">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
