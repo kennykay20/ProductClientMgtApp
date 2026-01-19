@@ -20,6 +20,11 @@ export const routes: Routes = [
         loadComponent: () => import('./Components/Dashboard/dashboard').then(m => m.Dashboard)
     },
     {
+        path: 'roles/create',
+        loadComponent: () => import('./Components/Role/Create/createRole').then(m => m.RoleCreate),
+        canActivate: [AuthGuard]
+    },
+    {
         path: 'roles/list',
         loadComponent: () => import('./Components/Role/RoleList/roleList').then(m => m.RoleList),
         canActivate: [AuthGuard]

@@ -2,12 +2,14 @@ import { CommonModule } from "@angular/common";
 import { Component, inject, OnInit } from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
 import { AuthService } from "../../Services/authService";
+import { RoleDashboard } from "./Roles/role-dashboard";
+import { ProductDashBoard } from "./Products/product-dashboard";
 
 
 @Component({
     selector: 'app-dashboard',
     standalone: true,
-    imports: [CommonModule, RouterLink],
+    imports: [CommonModule, RouterLink, RoleDashboard, ProductDashBoard],
     templateUrl: './dashboard.html',
     styleUrl: './dashboard.css'
 })

@@ -5,47 +5,9 @@
   </div>
 
   <div class="dashboard-grid">
-    <div class="dashboard-card" routerLink="/roles/create">
-      <div class="card-icon">👥</div>
-      <h3>Create Role</h3>
-      <p>Define new user roles and permissions</p>
-      <span class="card-action">Create Now →</span>
-    </div>
-
-    <div class="dashboard-card" routerLink="/roles/list">
-      <div class="card-icon">📋</div>
-      <h3>All Roles</h3>
-      <p>View and manage existing roles</p>
-      <span class="card-action">View All →</span>
-    </div>
-
-    <div class="dashboard-card" routerLink="/roles/user">
-      <div class="card-icon">🔍</div>
-      <h3>User Roles</h3>
-      <p>Check user role assignments</p>
-      <span class="card-action">Search →</span>
-    </div>
-
-    <div class="dashboard-card" routerLink="/roles/assign">
-      <div class="card-icon">✅</div>
-      <h3>Assign Role</h3>
-      <p>Assign roles to users</p>
-      <span class="card-action">Assign →</span>
-    </div>
-
-    <div class="dashboard-card" routerLink="/products/create">
-      <div class="card-icon">➕</div>
-      <h3>Create Product</h3>
-      <p>Add new products to catalog</p>
-      <span class="card-action">Create →</span>
-    </div>
-
-    <div class="dashboard-card" routerLink="/products/list">
-      <div class="card-icon">📦</div>
-      <h3>All Products</h3>
-      <p>Manage your product inventory</p>
-      <span class="card-action">View All →</span>
-    </div>
+    
+    <app-role-dashboard></app-role-dashboard>
+    <app-product-dashboard></app-product-dashboard>
   </div>
 
   <div class="quick-stats">

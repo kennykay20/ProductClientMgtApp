@@ -2,18 +2,20 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from './Services/authService';
+import { MenuBar } from './Components/MenuBar/menubar';
+import { Footer } from './Components/Footer/footer';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, CommonModule, RouterLink],
+  imports: [RouterOutlet, MenuBar, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App implements OnInit {
+export class App {
   isAuthenticated = false;
   userEmail: string | null = null;
-  showMobileMenu = false;
+  // showMobileMenu = false;
   protected readonly title = signal('Product Management');
 
   constructor(
@@ -21,29 +23,5 @@ export class App implements OnInit {
     private router: Router
   ){}
 
-  ngOnInit(): void {
-      // subscribe to authentication state changes
-      this.authService.isAuthenticated$.subscribe(isAuth => {
-        this.isAuthenticated = isAuth;
-        if (isAuth) {
-          this.userEmail = this.authService.getUserEmail();
-        } else {
-          this.userEmail = null;
-        }
-      })
-  }
-
-  logout(): void {
-    this.authService.logout();
-    this.router.navigate(['/login']);
-    this.showMobileMenu = false;
-  }
-
-  toggleMobileMenu(): void {
-    this.showMobileMenu = !this.showMobileMenu;
-  }
-
-  closeMenu(): void {
-    this.showMobileMenu = false;
-  }
+  
 }

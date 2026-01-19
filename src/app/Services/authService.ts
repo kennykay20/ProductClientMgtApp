@@ -43,7 +43,9 @@ export class AuthService {
             if (this.isBrowser) {
                 localStorage.setItem('userEmail', response.email);
             }
-            this.isAuthenticatedSubject.next(true);
+            if(response.token != null) {
+                this.isAuthenticatedSubject.next(true);
+            }
         })
       );
     }

@@ -1,86 +1,7 @@
 
 <div class="app-container">
   <!--Navigation Bar-->
-  <nav class="navbar">
-    <div class="navbar-content">
-      <div class="navbar-brand">
-        <a routerLink="/" class="brand-link">
-          <h1>Admin Portal</h1>
-        </a>
-      </div>
-
-      <!-- Desktop Menu -->
-      <div class="navbar-menu desktop-menu">
-        <!-- Show when NOT authenticated -->
-        <ng-container *ngIf="!isAuthenticated">
-          <a routerLink="/login" routerLinkActive="active" class="nav-link">Login</a>
-          <a routerLink="/register" routerLinkActive="active" class="nav-link">Register</a>
-        </ng-container>
-
-        <!-- Show when authenticated -->
-        <ng-container *ngIf="isAuthenticated">
-          <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a>
-          
-          <div class="dropdown">
-            <button class="nav-link dropdown-toggle">Roles</button>
-            <div class="dropdown-menu">
-              <a routerLink="/roles/create" class="dropdown-item">Create Role</a>
-              <a routerLink="/roles/list" class="dropdown-item">All Roles</a>
-              <a routerLink="/roles/user" class="dropdown-item">User Roles</a>
-              <a routerLink="/roles/assign" class="dropdown-item">Assign Role</a>
-            </div>
-          </div>
-
-          <div class="dropdown">
-            <button class="nav-link dropdown-toggle">Products</button>
-            <div class="dropdown-menu">
-              <a routerLink="/products/create" class="dropdown-item">Create Product</a>
-              <a routerLink="/products/list" class="dropdown-item">All Products</a>
-            </div>
-          </div>
-
-          <div class="user-section">
-            <span class="user-email">{{ userEmail }}</span>
-            <button class="btn-logout" (click)="logout()">Logout</button>
-          </div>
-        </ng-container>
-      </div>
-
-      <!-- Mobile Menu Toggle -->
-      <button class="mobile-menu-toggle" (click)="toggleMobileMenu()">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" [class.active]="showMobileMenu">
-      <ng-container *ngIf="!isAuthenticated">
-        <a routerLink="/login" routerLinkActive="active" class="mobile-nav-link" (click)="closeMenu()">Login</a>
-        <a routerLink="/register" routerLinkActive="active" class="mobile-nav-link" (click)="closeMenu()">Register</a>
-      </ng-container>
-
-      <ng-container *ngIf="isAuthenticated">
-        <a routerLink="/dashboard" routerLinkActive="active" class="mobile-nav-link" (click)="closeMenu()">Dashboard</a>
-        
-        <div class="mobile-section-title">Roles</div>
-        <a routerLink="/roles/create" class="mobile-nav-link" (click)="closeMenu()">Create Role</a>
-        <a routerLink="/roles/list" class="mobile-nav-link" (click)="closeMenu()">All Roles</a>
-        <a routerLink="/roles/user" class="mobile-nav-link" (click)="closeMenu()">User Roles</a>
-        <a routerLink="/roles/assign" class="mobile-nav-link" (click)="closeMenu()">Assign Role</a>
-        
-        <div class="mobile-section-title">Products</div>
-        <a routerLink="/products/create" class="mobile-nav-link" (click)="closeMenu()">Create Product</a>
-        <a routerLink="/products/list" class="mobile-nav-link" (click)="closeMenu()">All Products</a>
-        
-        <div class="mobile-user-section">
-          <span class="mobile-user-email">{{ userEmail }}</span>
-          <button class="mobile-btn-logout" (click)="logout()">Logout</button>
-        </div>
-      </ng-container>
-    </div>
-  </nav>
+  <app-menu-bar></app-menu-bar>
 
   <!-- Main Content Area -->
   <main class="main-content">
@@ -88,7 +9,5 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer" *ngIf="isAuthenticated">
-    <p>&copy; 2026 Admin Portal. All rights reserved.</p>
-  </footer>
+  <app-footer></app-footer>
 </div>
